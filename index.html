@@ -252,7 +252,8 @@
 
       const callBtn = document.getElementById("callLinkBtn");
       if (data.whatsapp) {
-        callBtn.href = "tel:+" + String(data.whatsapp).replace(/\D/g, "");
+        const d = String(data.whatsapp).replace(/\D/g, "");
+        callBtn.href = "tel:" + (d.startsWith("233") ? "0" + d.slice(3) : d);
         callBtn.style.display = "inline-block";
       } else {
         callBtn.style.display = "none";
