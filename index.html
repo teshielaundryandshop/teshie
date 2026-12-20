@@ -13,7 +13,10 @@
     .header { text-align: center; margin-bottom: 14px; }
     .header h1 { margin: 0; font-size: 1.65rem; color: var(--primary); }
     .header p { margin: 6px 0 0; font-size: 1rem; color: #475569; }
-    .map-pill { display: none; margin: 12px auto 0; padding: 11px 22px; border-radius: 24px; background: #e6f4f1; color: #0f766e; border: 1.5px solid #14b8a6; text-decoration: none; font-size: 1.02rem; font-weight: 700; box-shadow: 0 2px 6px rgba(15,118,110,0.12); }
+ .top-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+.map-pill, .call-pill { display: none; padding: 11px 18px; border-radius: 24px; text-decoration: none; font-size: 1rem; font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+.map-pill { background: #e6f4f1; color: #0f766e; border: 1.5px solid #14b8a6; }
+.call-pill { background: #ecfdf5; color: #15803d; border: 1.5px solid #22c55e; }
 
     .greeting-bar { text-align: center; font-size: 1.02rem; font-weight: 600; color: #334155; margin-bottom: 14px; }
     .festive-pill { display: none; margin: 0 auto 16px; padding: 10px 14px; border-radius: 10px; background: #fef3c7; color: #92400e; border: 1px solid #fde68a; text-align: center; font-size: 0.96rem; font-weight: 700; max-width: 520px; }
@@ -128,8 +131,10 @@
     <div class="hero-card" id="generalBanner" style="display:none;">
       <h2>Fresh Laundry • Ghana Rice • Phones &amp; Accessories</h2>
       <p>Drop off your clothes, order bags of premium Ghanaian rice, or get phones &amp; accessories—all in one shop!</p>
-      <a id="waGeneralBtn" class="wa-btn" style="background:#fff; color:#0f766e; margin-top:0;" target="_blank" rel="noopener noreferrer">Chat / Book Pickup on WhatsApp</a>
-    </div>
+   <div class="top-actions">
+  <a id="mapLinkBtn" class="map-pill" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
+  <a id="callLinkBtn" class="call-pill">📞 Call Shop</a>
+</div>
 
     <div id="adsSection" style="display:none;">
       <div class="section-title" id="adsHeading">Available — Ask or Inquire!</div>
@@ -243,6 +248,14 @@
         mapBtn.style.display = "none";
       }
 
+      const callBtn = document.getElementById("callLinkBtn");
+      if (data.whatsapp) {
+        callBtn.href = "tel:+" + String(data.whatsapp).replace(/\D/g, "");
+        callBtn.style.display = "inline-block";
+      } else {
+        callBtn.style.display = "none";
+      }
+      
       if (!hasPersonalLink) {
         const genMsg = encodeURIComponent(`Hello ${data.name}! I visited your page and would like to make an inquiry.`);
         document.getElementById("waGeneralBtn").href = `https://wa.me/${data.whatsapp}?text=${genMsg}`;
